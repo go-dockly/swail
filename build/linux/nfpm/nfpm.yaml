@@ -3,26 +3,26 @@
 #
 # The lines below are called `modelines`. See `:help modeline`
 
-name: "my-wails-app"
+name: "swail"
 arch: ${GOARCH}
 platform: "linux"
 version: "0.1.0"
 section: "default"
 priority: "extra"
 maintainer: ${GIT_COMMITTER_NAME} <${GIT_COMMITTER_EMAIL}>
-description: "A my-wails-app application"
-vendor: "My Company"
+description: "A swail application"
+vendor: "AlgoBoyz"
 homepage: "https://wails.io"
 license: "MIT"
 release: "1"
 
 contents:
-  - src: "./bin/my-wails-app"
-    dst: "/usr/local/bin/my-wails-app"
+  - src: "./bin/swail"
+    dst: "/usr/local/bin/swail"
   - src: "./build/appicon.png"
-    dst: "/usr/share/icons/hicolor/128x128/apps/my-wails-app.png"
-  - src: "./build/linux/my-wails-app.desktop"
-    dst: "/usr/share/applications/my-wails-app.desktop"
+    dst: "/usr/share/icons/hicolor/128x128/apps/swail.png"
+  - src: "./build/linux/swail.desktop"
+    dst: "/usr/share/applications/swail.desktop"
 
 # Default dependencies for the GTK4 + WebKitGTK 6.0 stack (Ubuntu 24.04+ / Debian 13+)
 depends:

@@ -12,7 +12,7 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/updater/providers/github"
 )
 
-const Version = "1.0.0"
+const currentVersion = "dev"
 
 // Wails uses Go's `embed` package to embed the frontend files into the binary.
 // Any files in the frontend/dist folder will be embedded into the binary and
@@ -21,6 +21,9 @@ const Version = "1.0.0"
 
 //go:embed all:frontend/dist
 var assets embed.FS
+
+//go:embed tools/updater-key.pub
+var updaterPublicKey []byte
 
 func init() {
 	// Register a custom event whose associated data type is string.
@@ -40,8 +43,8 @@ func main() {
 	// 'Bind' is a list of Go struct instances. The frontend has access to the methods of these instances.
 	// 'Mac' options tailor the application when running an macOS.
 	app := application.New(application.Options{
-		Name:        "my-wails-app",
-		Description: "A demo of using raw HTML & CSS",
+		Name:        "swail-app",
+		Description: "Dashboard to SniGo",
 		Services: []application.Service{
 			application.NewService(&GreetService{}),
 		},
@@ -59,7 +62,7 @@ func main() {
 	// 'BackgroundColour' is the background colour of the window.
 	// 'URL' is the URL that will be loaded into the webview.
 	app.Window.NewWithOptions(application.WebviewWindowOptions{
-		Title: "Window 1",
+		Title: "Swail",
 		// Window sized to the golden ratio (1000 / 618 ≈ 1.618).
 		Width:  1000,
 		Height: 618,
@@ -68,8 +71,9 @@ func main() {
 			Backdrop:                application.MacBackdropTranslucent,
 			TitleBar:                application.MacTitleBarHiddenInset,
 		},
-		BackgroundColour: application.NewRGB(6, 7, 15),
-		URL:              "/",
+		UseApplicationMenu: true, // required for menu to appear on Win/Linux
+		BackgroundColour:   application.NewRGB(6, 7, 15),
+		URL:                "/",
 	})
 
 	gh, err := github.New(github.Config{
@@ -77,14 +81,20 @@ func main() {
 		ChecksumAsset: "SHA256SUMS", // sibling file with sha256 digests
 	})
 	if err != nil {
-		log.Fatalf("github.New: %v", err)
+		app.Logger.Error("github init", "error", err)
 	}
 
 	if err := app.Updater.Init(updater.Config{
-		CurrentVersion: Version,
+		CheckInterval:  6 * time.Hour,
+		CurrentVersion: currentVersion,
+		PublicKey:      updaterPublicKey,
 		Providers:      []updater.Provider{gh},
+		Window: &updater.BuiltinWindow{
+			CSS: `:root { --accent: #ff6f00; --radius: 16px; }`,
+		},
 	}); err != nil {
 		log.Fatalf("Updater.Init: %v", err)
+		app.Logger.Error("update init", "error", err)
 	}
 
 	menu := app.Menu.New()
@@ -102,8 +112,7 @@ func main() {
 	// The frontend can listen to this event and update the UI accordingly.
 	go func() {
 		for {
-			now := time.Now().Format(time.RFC1123)
-			app.Event.Emit("time", now)
+			app.Event.Emit("time", time.Now().Format(time.RFC1123))
 			time.Sleep(time.Second)
 		}
 	}()
@@ -111,6 +120,6 @@ func main() {
 	// Run the application. This blocks until the application has been exited.
 	// If an error occurred while running the application, log it and exit.
 	if err = app.Run(); err != nil {
-		log.Fatal(err)
+		app.Logger.Error("run", "error", err)
 	}
 }

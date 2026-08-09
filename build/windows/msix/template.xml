@@ -8,17 +8,17 @@
         AllowPromptForPassword="false">
     </Settings>
     <Installer
-        Path="my-wails-app"
+        Path="swail"
         Arguments=""
-        InstallLocation="C:\Program Files\My Company\My Product">
+        InstallLocation="C:\Program Files\AlgoBoyz\Swail">
     </Installer>
     <PackageInformation
-        PackageName="My Product"
-        PackageDisplayName="My Product"
-        PublisherName="CN=My Company"
-        PublisherDisplayName="My Company"
+        PackageName="Swail"
+        PackageDisplayName="Swail"
+        PublisherName="CN=AlgoBoyz"
+        PublisherDisplayName="AlgoBoyz"
         Version="0.1.0.0"
-        PackageDescription="A my-wails-app application">
+        PackageDescription="A swail application">
         <Capabilities>
             <Capability Name="runFullTrust" />
             
@@ -26,9 +26,9 @@
         <Applications>
             <Application
                 Id="com.example.mywailsapp"
-                Description="A my-wails-app application"
-                DisplayName="My Product"
-                ExecutableName="my-wails-app"
+                Description="A swail application"
+                DisplayName="Swail"
+                ExecutableName="swail"
                 EntryPoint="Windows.FullTrustApplication">
                 
             </Application>
@@ -41,13 +41,13 @@
         </Dependencies>
         <Properties>
             <Framework>false</Framework>
-            <DisplayName>My Product</DisplayName>
-            <PublisherDisplayName>My Company</PublisherDisplayName>
-            <Description>A my-wails-app application</Description>
+            <DisplayName>Swail</DisplayName>
+            <PublisherDisplayName>AlgoBoyz</PublisherDisplayName>
+            <Description>A swail application</Description>
             <Logo>Assets\AppIcon.png</Logo>
         </Properties>
     </PackageInformation>
-    <SaveLocation PackagePath="my-wails-app.msix" />
+    <SaveLocation PackagePath="swail.msix" />
     <PackageIntegrity>
         <CertificatePath></CertificatePath>
     </PackageIntegrity>
