@@ -1,3 +1,7 @@
+/* Only theme + utilities — skip Preflight */
+@import "tailwindcss/theme" layer(theme);
+@import "tailwindcss/utilities" layer(utilities);
+
 :root {
     /* Neon-night design tokens. */
     --ink: #06070f;            /* darkest base behind the image */
@@ -9,7 +13,7 @@
     --glass-strong: rgba(255, 255, 255, 0.08);
     --glass-border: rgba(255, 255, 255, 0.12);
     --radius: 11px;
-    --grad: linear-gradient(135deg, #ff5a4d 0%, #ff2d72 100%);
+    --grad: linear-gradient(135deg, #ff5a4d 0%, #1e181a 100%);
 
     /* Golden-ratio spacing scale (φ ≈ 1.618), used for the vertical rhythm. */
     --s-1: 0.618rem;   /* φ⁻¹ */
