@@ -4,7 +4,6 @@ import (
 	"context"
 	"embed"
 
-	"log"
 	"time"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
@@ -46,7 +45,7 @@ func main() {
 		Name:        "swail-app",
 		Description: "Dashboard to SniGo",
 		Services: []application.Service{
-			application.NewService(&GreetService{}),
+			application.NewService(&MpService{}),
 		},
 		Assets: application.AssetOptions{
 			Handler: application.AssetFileServerFS(assets),
@@ -93,7 +92,6 @@ func main() {
 			CSS: `:root { --accent: #ff6f00; --radius: 16px; }`,
 		},
 	}); err != nil {
-		log.Fatalf("Updater.Init: %v", err)
 		app.Logger.Error("update init", "error", err)
 	}
 

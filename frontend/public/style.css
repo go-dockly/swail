@@ -344,6 +344,91 @@ input[type="text"] {
     box-shadow: 0 0 8px var(--accent);
 }
 
+/* ----- Platform selection -------------------------------------------------- */
+.platforms {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	width: 100%;
+	max-width: 340px;
+}
+
+.platform-card {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	padding: 14px 18px;
+	background: var(--glass);
+	border: 1px solid var(--glass-border);
+	border-radius: var(--radius);
+	color: var(--text);
+	font-size: 16px;
+	font-weight: 600;
+	cursor: pointer;
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+	transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+	--wails-draggable: no-drag;
+}
+
+.platform-card:hover {
+	border-color: rgba(255, 77, 77, 0.55);
+	background: var(--glass-strong);
+	box-shadow: 0 8px 24px rgba(255, 45, 114, 0.18);
+	transform: translateY(-1px);
+}
+
+.platform-card:active {
+	transform: scale(0.985);
+}
+
+.platform-name {
+	letter-spacing: -0.01em;
+}
+
+.platform-arrow {
+	display: flex;
+	opacity: 0.55;
+	transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.platform-arrow svg {
+	width: 18px;
+	height: 18px;
+}
+
+.platform-card:hover .platform-arrow {
+	opacity: 1;
+	transform: translateX(3px);
+	color: var(--accent);
+}
+
+.platform-card:hover .platform-arrow {
+	opacity: 1;
+	transform: translateX(3px);
+	color: var(--accent);
+}
+
+/* Simple back button for platform pages */
+.back-btn {
+	background: transparent;
+	border: 1px solid var(--glass-border);
+	color: var(--muted);
+	padding: 6px 14px;
+	border-radius: 8px;
+	font-size: 14px;
+	cursor: pointer;
+	margin-bottom: var(--s-3);
+	transition: color 0.2s ease, border-color 0.2s ease;
+	--wails-draggable: no-drag;
+}
+
+.back-btn:hover {
+	color: var(--text);
+	border-color: rgba(255, 77, 77, 0.45);
+}
+
 /* ----- Mobile -------------------------------------------------------------- */
 @media (max-width: 640px) {
     .bg {
@@ -369,4 +454,9 @@ input[type="text"] {
     .footer { font-size: 11px; gap: 4px; }
     .footer-time { gap: 5px; }
     .footer-time svg { width: 13px; height: 13px; }
+    .platforms {
+		max-width: 100%;
+		width: 86%;
+		margin: 0 auto;
+	}
 }

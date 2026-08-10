@@ -1,4 +1,4 @@
-module changeme
+module swail
 
 go 1.25.0
 
